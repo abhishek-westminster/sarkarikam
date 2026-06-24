@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import SearchInput from "./SearchInput";
 
 type NavLink = {
@@ -59,7 +59,13 @@ export default function Header() {
         </ul>
 
         <div className="hidden items-center gap-4 md:flex">
-          <SearchInput className="w-64" />
+          <Suspense
+            fallback={
+              <div className="h-10 w-64 rounded-full border border-slate-200 bg-slate-50" />
+            }
+          >
+            <SearchInput className="w-64" />
+          </Suspense>
 
           <Link
             href="/signin"
@@ -139,7 +145,13 @@ export default function Header() {
               })}
             </ul>
 
-            <SearchInput className="w-full" />
+            <Suspense
+              fallback={
+                <div className="h-10 w-full rounded-full border border-slate-200 bg-slate-50" />
+              }
+            >
+              <SearchInput className="w-full" />
+            </Suspense>
 
             <Link
               href="/signin"

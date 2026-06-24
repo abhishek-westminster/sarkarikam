@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import FilterSidebar from "@/components/FilterSidebar";
 import GuideCard, { type Guide } from "@/components/GuideCard";
@@ -89,6 +89,14 @@ const guides: Guide[] = [
 ];
 
 export default function GuidesPage() {
+  return (
+    <Suspense fallback={null}>
+      <GuidesContent />
+    </Suspense>
+  );
+}
+
+function GuidesContent() {
   const searchParams = useSearchParams();
   const queryParam = searchParams.get("search") ?? "";
 
